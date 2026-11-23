@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Mission Imqubitible 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <canvas id="c"></canvas>
+    <div id="fl"></div>
+    <div id="hud">
+        <div class="glass top">
+            <div><b>MISSION IMQUBITIBLE</b><br><span id="rn" style="color:var(--ice)"></span></div>
+            <div><button class="sm on" id="b1">R1</button> <button class="sm" id="b2" disabled>🔒 R2</button> <button
+                    class="sm" id="hp" title="Help">❓</button> <button class="sm" id="snd">🔊</button> <button
+                    class="sm" id="pz">⏸</button> <button class="sm" id="rs">↻</button></div>
+        </div>
+        <div class="glass bot">
+            <p id="obj" style="color:var(--ice);font-weight:700"></p>
+            <div id="k"><span id="kc"></span> <b id="tm"></b></div>
+            <div id="s2" class="hide"><b id="st">Streak 0/3</b> · <b id="tp">Taps 5</b></div>
+            <p id="msg"></p>
+            <div class="acts" id="a1"><button id="go">Start round</button></div>
+            <div class="acts hide" id="a2"><button id="spy" style="border-color:var(--bad)">🚨 SPY
+                    DETECTED</button><button id="safe" style="border-color:var(--ok)">✅ SYSTEM SAFE</button></div>
+            <p id="learn"></p>
+        </div>
+    </div>
+    <div id="load" class="ov">
+        <h1>MISSION IMQUBITIBLE</h1>
+        <p id="lt">Booting quantum facility…</p><button id="enter" class="hide">Enter facility</button>
+    </div>
+    <div id="end" class="ov hide">
+        <h1 id="eh"></h1>
+        <p id="et"></p><button id="eb"></button>
+    </div>
+
+    <div id="brief" class="hide">
+        <div class="bw">
+            <div class="bh"><small>CLASSIFIED · QUANTUM LAB</small>
+                <h1>MISSION BRIEFING</h1>
+            </div>
+            <section class="cd">
+                <div class="ct"><span class="ic">🛰️</span>
+                    <h2>The Mission</h2>
+                </div>
+                <p>Deep in a quantum laboratory, <b>Alice</b> must send a secret key to <b>Bob</b>. A mysterious <b
+                        class="rd">spy</b> may be tapping the line.</p>
+                <div class="chan"><span class="nd">A<small>ALICE</small></span><span
+                        class="ln"><i></i><i></i><i></i><i></i></span><span class="nd">B<small>BOB</small></span><span
+                        class="eye">🕵️</span></div>
+                <ul class="chk">
+                    <li>Send a secret <span class="tip" tabindex="0"
+                            data-tip="A short string of 0s and 1s only Alice and Bob share. It locks and unlocks their messages.">key</span>
+                        safely</li>
+                    <li>Catch any unwanted interception</li>
+                </ul>
+            </section>
+            <section class="cd">
+                <div class="ct"><span class="ic">🚪</span>
+                    <h2>Room 1 · Quantum Key Exchange</h2>
+                </div>
+                <p class="an">🧳 <b>Analogy:</b> a courier carries secret information through <b>two possible doors</b>.
+                    Only the correct route gets it there safely.</p>
+                <div class="demo">
+                    <div class="dr">UPPER</div>
+                    <div class="dr">LOWER</div>
+                    <div class="cr">🧳</div>
+                </div>
+                <p>Right door: the bit joins your key. Wrong door: the bit is <b>discarded</b>.</p>
+                <div class="ex"><b>Try an example</b>
+                    <div class="row"><button id="x1u">UPPER</button><button id="x1l">LOWER</button></div>
+                    <p class="res" id="x1r">Which door is the real exit?</p><button class="gh" id="x1n">New
+                        example</button>
+                </div>
+                <button class="lm" data-t="m1">Learn more ▾</button>
+                <div id="m1" class="more hide">This mirrors <span class="tip" tabindex="0"
+                        data-tip="BB84 (1984) was the first quantum key exchange protocol. Alice and Bob keep only the bits where their setups matched.">BB84</span>-style
+                    exchange. Alice sends each <span class="tip" tabindex="0"
+                        data-tip="A qubit is a quantum bit. Unlike a normal 0/1 bit, it can be measured in different ways, and the way you measure matters.">qubit</span>
+                    prepared in a random setup, and Bob guesses a setup. Matching setups keep the bit; mismatches are
+                    thrown away. The two doors stand for the two possible setups.</div>
+            </section>
+            <section class="cd">
+                <div class="ct"><span class="ic">📹</span>
+                    <h2>Room 2 · Catch the Spy</h2>
+                </div>
+                <p class="an">🎥 <b>Analogy:</b> security cameras watch a confidential conversation. If someone secretly
+                    interferes, <b>inconsistencies appear</b>.</p>
+                <div class="demo d2">
+                    <div class="tl">A:1<br>B:1<br>CLEAR</div>
+                    <div class="tl x">A:0<br>B:1<br>INTRUDER!</div>
+                    <div class="tl">A:1<br>B:1<br>CLEAR</div>
+                </div>
+                <p>Matching bits = clear line. Mismatches = possible interference.</p>
+                <div class="ex"><b>Try an example</b>
+                    <div class="mt" id="x2g"></div>
+                    <p class="res" id="x2r">Tap a camera to compare Alice and Bob.</p><button class="gh" id="x2n">New
+                        example</button>
+                </div>
+                <button class="lm" data-t="m2">Learn more ▾</button>
+                <div id="m2" class="more hide">Measuring a qubit <span class="tip" tabindex="0"
+                        data-tip="Quantum measurement disturbance: observing a quantum state can change it, so a snooper leaves errors behind.">disturbs
+                        it</span>. A spy who peeks at the key unavoidably causes some bits to flip, and those flips show
+                    up as mismatches between Alice and Bob. (This game simplifies the real physics.)</div>
+            </section>
+            <section class="cd hw">
+                <div class="ct"><span class="ic">🎮</span>
+                    <h2>How to Play</h2>
+                </div>
+                <h3>ROOM 1</h3>
+                <ol>
+                    <li>Press <b>Start round</b>.</li>
+                    <li>Tap the correct door before time runs out.</li>
+                    <li>Collect <b>6 successful bits</b>.</li>
+                </ol>
+                <h3>ROOM 2</h3>
+                <ol>
+                    <li>Inspect up to <b>5 cameras</b>.</li>
+                    <li>Compare Alice’s and Bob’s bits.</li>
+                    <li>Choose <b>SPY DETECTED</b> or <b>SYSTEM SAFE</b>.</li>
+                    <li>Get <b>3 correct calls in a row</b> to clear the room.</li>
+                </ol>
+                <p>Stuck later? Tap ❓ in the top bar to reopen this briefing.</p>
+            </section>
+            <div class="stick"><button id="bgo">ENTER THE MISSION</button></div>
+        </div>
+    </div>
+    <div id="win" class="hide"><canvas id="cf"></canvas>
+        <div class="wp l">🎉</div>
+        <div class="wp r">🎉</div>
+        <div class="wc">
+            <div class="bdg">MISSION COMPLETED</div>
+            <svg class="tr" viewBox="0 0 120 130" aria-hidden="true">
+                <defs>
+                    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#F3FAFC" />
+                        <stop offset=".5" stop-color="#C7D1D9" />
+                        <stop offset="1" stop-color="#65FBD2" />
+                    </linearGradient>
+                    <linearGradient id="sg2" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0" stop-color="#168AAD" />
+                        <stop offset="1" stop-color="#65FBD2" />
+                    </linearGradient>
+                </defs>
+                <ellipse class="orb" cx="60" cy="62" rx="54" ry="14" fill="none" stroke="#65FBD2" stroke-width="2"
+                    opacity=".85" />
+                <polygon points="60,6 92,40 60,104 28,40" fill="url(#sg)" />
+                <polygon points="60,6 92,40 60,48 28,40" fill="#F3FAFC" opacity=".6" />
+                <polygon points="60,48 92,40 60,104" fill="url(#sg2)" opacity=".8" />
+                <polygon points="28,40 60,48 60,104" fill="#168AAD" opacity=".6" />
+                <rect x="38" y="108" width="44" height="8" rx="3" fill="#C7D1D9" />
+                <rect x="30" y="116" width="60" height="8" rx="3" fill="#8896a2" />
+            </svg>
+            <div class="wem">🎉🎊🎉</div>
+            <h1 id="wh">CONGRATULATIONS!</h1>
+            <p id="ws">YOU CRACKED THE QUANTUM MISSION!</p>
+            <p id="wt">From exchanging secret quantum keys to catching an invisible spy, you’ve successfully secured the
+                communication channel.</p>
+            <div class="ach">
+                <div><span>Room 1: Quantum Key Exchange</span><b>COMPLETED ✔</b></div>
+                <div><span>Room 2: Spy Detection</span><b>COMPLETED ✔</b></div>
+                <div><span>Final Status</span><span>QUANTUM SECURITY RESTORED</span></div>
+            </div>
+            <div class="wb"><button id="pa">PLAY AGAIN</button><button id="mm">RETURN TO MAIN MENU</button></div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/game.js"></script>
+</body>
+
+</html>
